@@ -1,0 +1,34 @@
+<h1>投稿故事</h1>
+
+<input id="title" placeholder="标题">
+
+<textarea id="content" placeholder="故事"></textarea>
+
+<input id="author" placeholder="昵称">
+
+<button onclick="submitStory()">提交</button>
+
+<script>
+
+async function submitStory(){
+
+await fetch("/api/story",{
+
+method:"POST",
+headers:{'Content-Type':'application/json'},
+
+body:JSON.stringify({
+
+title:title.value,
+content:content.value,
+author:author.value
+
+})
+
+})
+
+alert("投稿成功")
+
+}
+
+</script>

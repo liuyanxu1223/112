@@ -1,0 +1,33 @@
+<h1>舔狗排行榜</h1>
+
+<div id="top"></div>
+
+<script>
+
+fetch("/api/leaderboard")
+.then(r=>r.json())
+.then(data=>{
+
+let html=""
+
+data.forEach(s=>{
+
+html+=`
+
+<div>
+
+<h3>${s.title}</h3>
+
+舔狗指数 ${s.beta_votes}
+
+</div>
+
+`
+
+})
+
+document.getElementById("top").innerHTML=html
+
+})
+
+</script>

@@ -1,0 +1,27 @@
+<h1>AI舔狗检测</h1>
+
+<textarea id="text"></textarea>
+
+<button onclick="detect()">检测</button>
+
+<div id="result"></div>
+
+<script>
+
+async function detect(){
+
+const res=await fetch("/api/ai",{
+
+method:"POST",
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({text:text.value})
+
+})
+
+const data=await res.json()
+
+result.innerText=data.result
+
+}
+
+</script>
